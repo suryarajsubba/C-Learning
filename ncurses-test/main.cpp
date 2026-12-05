@@ -7,12 +7,22 @@ int main()
  cbreak();	// no waiting for Enter
  noecho();	// disables automatic display of the input that we type
 
- int ch = getch();	// waits for input and immediately returns int
- printw("You pressed: %c", ch);		// display the message in the ncurses screen buffer
+ while(true)
+ {
+   int ch = getch();	// waits for input and immediately returns int
 
- refresh();	// makes the message visible
+   clear();	// clear the screen
 
- getch();	// keeps the message on screen until you press another key
+   printw("You pressed: %c\n", ch);		// display the message in the ncurses screen buffer
+
+   refresh();	// makes the message visible
+
+   if(ch == 'Q' || ch == 'q') 	// exit 
+   {
+     break;
+   }
+ }
+
 
  endwin();	// restores your terminal
 
